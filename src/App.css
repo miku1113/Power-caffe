@@ -6,6 +6,13 @@
   box-sizing: border-box;
 }
 
+/* Remove default blue focus ring and use custom yellow */
+button:focus, input:focus, select:focus, textarea:focus, a:focus, .btn:focus {
+  outline: none !important;
+  box-shadow: none !important;
+  border-color: inherit !important;
+}
+
 :root {
   /* Power Cafe Color Palette */
   --cherry-red: #8b1719;  /* Updated Cherry Red */
@@ -54,6 +61,14 @@
   --space-4: 1.5rem;
   --space-5: 2rem;
   --space-6: 2.5rem;
+}
+
+
+html, body {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
 }
 
 body {
@@ -372,7 +387,11 @@ h3 {
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.2;
-  margin-bottom: var(--space-4);
+  margin-bottom: 1rem;
+  min-height: 2.4em; /* This ensures 2 lines height */
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .section-title {
@@ -917,14 +936,18 @@ h3 {
 /* Modern Hero Section */
 .hero-slider {
   position: relative;
-  height: 85vh;
-  min-height: 600px;
-  background: var(--text);
+  height: 100vh;
+  min-height: 400px;
+  max-height: none;
   overflow: hidden;
   width: 100vw;
   margin-left: calc(-50vw + 50%);
   margin-right: calc(-50vw + 50%);
   margin-top: -80px;
+  margin-bottom: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border-radius: 0;
 }
 
 .hero-slides {
@@ -943,11 +966,16 @@ h3 {
   opacity: 0;
   transition: opacity 0.8s ease;
   background-size: cover;
-  background-position: center;
+  background-position: center center;
   display: flex;
   align-items: center;
-  justify-content: center;
-  text-align: center;
+  justify-content: flex-start;
+  text-align: left;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #ffffff;
 }
 
 .hero-slide.active {
@@ -955,74 +983,63 @@ h3 {
 }
 
 .hero-slide::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    to bottom,
-    rgba(0, 0, 0, 0.7) 0%,
-    rgba(0, 0, 0, 0.5) 100%
-  );
+  display: none;
 }
 
 .hero-content {
   position: relative;
   width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 var(--space-6);
-  color: white;
+  max-width: 600px;
+  margin: 0;
+  padding: 4rem;
+  color: #fff;
   text-align: left;
-  animation: slideUp 0.8s ease;
+  z-index: 2;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   justify-content: center;
+  margin-left: 8%;
 }
 
 .hero-content h1 {
-  font-size: clamp(2.5rem, 5vw, 4rem);
-  font-weight: 700;
-  line-height: 1.2;
-  margin-bottom: var(--space-4);
-  color: white;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  font-size: clamp(2.1rem, 4vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 1.2rem;
+  color: #fff;
+  letter-spacing: -0.02em;
+  height: 2.3em;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 2.3em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  display: -webkit-box;
+  text-align: left;
 }
 
 .hero-subtitle {
-  font-size: clamp(1.25rem, 2vw, 1.5rem);
-  font-weight: 500;
-  margin-bottom: var(--space-3);
-  color: #d3a411;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+  font-weight: 600;
+  margin-bottom: 1.1rem;
+  color: var(--golden-yellow);
+  letter-spacing: 0.01em;
 }
 
 .hero-description {
-  font-size: clamp(1rem, 1.5vw, 1.25rem);
-  color: rgba(255, 255, 255, 0.9);
-  margin-bottom: var(--space-5);
-  max-width: 700px;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  font-size: clamp(1rem, 1.2vw, 1.15rem);
+  color: #fff;
+  margin: 0;
+  max-width: 500px;
+  line-height: 1.6;
 }
 
 .hero-buttons {
-  display: flex;
-  gap: var(--space-3);
-  margin-top: var(--space-4);
-}
-
-.hero-buttons .btn {
-  padding: var(--space-3) var(--space-5);
-  font-size: 1.125rem;
-  font-weight: 500;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  transition: transform 0.2s ease, background-color 0.2s ease;
-  min-width: 180px;
-  justify-content: center;
+  display: none;
 }
 
 .hero-buttons .btn-primary {
@@ -1311,12 +1328,12 @@ h3 {
 
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
-  width: 90%;
-  max-width: 1400px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2.5rem;
+  width: 100%;
+  max-width: 1500px;
   margin: 0 auto;
-  padding: 0 1rem;
+  padding: 0 2rem;
 }
 
 .service-card {
@@ -1614,10 +1631,7 @@ h3 {
     border-top: 1px solid var(--border);
     box-shadow: var(--shadow-lg);
   }
-  
-  .hero-title {
-    font-size: clamp(2rem, 5vw, 3rem);
-  }
+  /* Removed duplicate/broken .hero-slide block */
   
   .hero-description {
     font-size: 1.125rem;

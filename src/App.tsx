@@ -11,6 +11,8 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import PopupForm from './components/PopupForm';
 import './App.css';
+import './styles/Hero.css';
+import './styles/animations.css';
 
 function App() {
   const [showPopup, setShowPopup] = useState(false);

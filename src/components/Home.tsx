@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Zap, Wrench, Building, Flame, CheckCircle, Users, Award, Clock, Shield, Star, MapPin, Phone, Mail } from 'lucide-react';
+import { ArrowRight, Users, Award, Clock, Shield, Star, MapPin, Phone, Mail } from 'lucide-react';
+import ServicesSection from './ServicesSection';
 import images from '../assets/images';
+import '../styles/Services.css';
 
 const Home: React.FC = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -42,21 +44,48 @@ const Home: React.FC = () => {
       title: 'Electrical Engineering',
       description: 'Complete electrical systems design and implementation for modern buildings.',
       image: images.services.electrical,
+      details: [
+        'Power Distribution Systems',
+        'Lighting Design',
+        'Emergency Power Systems',
+        'Smart Building Integration'
+      ]
     },
     {
       icon: <Wrench className="w-8 h-8" />,
       title: 'Mechanical Engineering',
-      description: 'HVAC, ventilation, and mechanical systems for optimal building performance.'
+      description: 'HVAC, ventilation, and mechanical systems for optimal building performance.',
+      image: images.services.mechanical,
+      details: [
+        'HVAC System Design',
+        'Energy Efficiency Solutions',
+        'Ventilation Systems',
+        'Building Automation'
+      ]
     },
     {
       icon: <Building className="w-8 h-8" />,
       title: 'Plumbing Engineering',
-      description: 'Comprehensive plumbing and water management solutions.'
+      description: 'Comprehensive plumbing and water management solutions.',
+      image: images.services.plumbing,
+      details: [
+        'Water Supply Systems',
+        'Drainage Solutions',
+        'Rainwater Harvesting',
+        'Hot Water Systems'
+      ]
     },
     {
       icon: <Flame className="w-8 h-8" />,
       title: 'Fire Protection',
-      description: 'Advanced fire safety and protection systems for your building.'
+      description: 'Advanced fire safety and protection systems for your building.',
+      image: images.services.fire,
+      details: [
+        'Fire Detection Systems',
+        'Sprinkler Design',
+        'Emergency Response',
+        'Safety Compliance'
+      ]
     }
   ];
 
@@ -119,19 +148,43 @@ const Home: React.FC = () => {
       title: 'Commercial Office Complex',
       category: 'Electrical Engineering',
       image: images.projects.project1,
-      description: 'Complete electrical systems design for a 50-story office building'
+      description: 'Complete electrical systems design for a 50-story office building',
+      details: 'State-of-the-art power distribution, smart lighting controls, and building automation'
     },
     {
       title: 'Hospital HVAC System',
       category: 'Mechanical Engineering',
       image: images.projects.project2,
-      description: 'Advanced HVAC and ventilation systems for a modern hospital'
+      description: 'Advanced HVAC and ventilation systems for a modern hospital',
+      details: 'Energy-efficient climate control with specialized medical facility requirements'
     },
     {
       title: 'Residential Complex',
       category: 'Plumbing Engineering',
       image: images.projects.project3,
-      description: 'Comprehensive plumbing solutions for a 200-unit residential complex'
+      description: 'Comprehensive plumbing solutions for a 200-unit residential complex',
+      details: 'Water management system with rainwater harvesting and efficient distribution'
+    },
+    {
+      title: 'Shopping Mall',
+      category: 'Fire Protection',
+      image: images.projects.project4,
+      description: 'Complete fire safety system for a large shopping complex',
+      details: 'Advanced sprinkler systems, smoke detection, and emergency response setup'
+    },
+    {
+      title: 'Data Center',
+      category: 'Electrical Engineering',
+      image: images.projects.project5,
+      description: 'Mission-critical power systems for a major data center',
+      details: 'Redundant power supply, UPS systems, and precision cooling solutions'
+    },
+    {
+      title: 'Hotel Complex',
+      category: 'MEP Integration',
+      image: images.projects.project6,
+      description: 'Integrated MEP solutions for a luxury hotel',
+      details: 'Seamless integration of all mechanical, electrical, and plumbing systems'
     }
   ];
 
@@ -171,7 +224,9 @@ const Home: React.FC = () => {
               key={slide.id}
               className={`hero-slide ${index === currentSlide ? 'active' : ''}`}
               style={{
-                backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url(${slide.image})`
+                backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url(${slide.image})`,
+                backgroundSize: 'cover',
+                backgroundPosition: 'center'
               }}
             >
               <div className="hero-content">
@@ -213,23 +268,32 @@ const Home: React.FC = () => {
       </section>
 
       {/* Services Section */}
-      <section className="section services-section">
-        <div className="container">
-          <div className="section-header">
-            <h2>Our Services</h2>
-            <p>Comprehensive MEPF engineering solutions tailored to your project needs</p>
-          </div>
-          
-          <div className="services-grid">
-            {services.map((service, index) => (
-              <div key={index} className="service-card">
-                <div className="service-icon">
-                  {service.icon}
-                </div>
-                <h3>{service.title}</h3>
-                <p>{service.description}</p>
+      {/* Services Section */}
+      <ServicesSection />              <div className="services-list">
+                {services.map((service, index) => (
+                  <div key={index} className="service-item">
+                    <div className="service-item-header">
+                      <div className="service-icon">
+                        {service.icon}
+                      </div>
+                      <h3>{service.title}</h3>
+                    </div>
+                    <p className="service-description">{service.description}</p>
+                    <ul className="service-features">
+                      {service.details.map((detail, i) => (
+                        <li key={i}>
+                          <CheckCircle className="w-4 h-4" />
+                          <span>{detail}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <Link to={`/services#${service.title.toLowerCase().replace(' ', '-')}`} className="service-link">
+                      Learn More <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  </div>
+                ))}
               </div>
-            ))}
+            </div>
           </div>
         </div>
       </section>
@@ -237,28 +301,49 @@ const Home: React.FC = () => {
       {/* Features Section */}
       <section className="section features-section">
         <div className="container">
-          <div className="section-header">
-            <h2>Why Choose Power Cafe?</h2>
-            <p>We deliver excellence through expertise, innovation, and reliability</p>
-          </div>
-          
-          <div className="features-grid">
-            {features.map((feature, index) => (
-              <div key={index} className="feature-card">
-                <div className="feature-icon">
-                  {feature.icon}
-                </div>
-                <h3>{feature.title}</h3>
-                <p>{feature.description}</p>
+          <div className="features-content">
+            <div className="features-image">
+              <img 
+                src={images.gallery.gallery1} 
+                alt="Engineering Excellence" 
+              />
+            </div>
+            <div className="features-info">
+              <div className="section-header text-left">
+                <h2>Why Choose Power Cafe?</h2>
+                <p>We deliver excellence through expertise, innovation, and reliability</p>
               </div>
-            ))}
+              
+              <div className="features-grid">
+                {features.map((feature, index) => (
+                  <div key={index} className="feature-card">
+                    <div className="feature-icon">
+                      {feature.icon}
+                    </div>
+                    <div className="feature-content">
+                      <h3>{feature.title}</h3>
+                      <p>{feature.description}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Stats Section */}
-      <section className="section stats-section">
+      <section 
+        className="section stats-section"
+        style={{
+          backgroundImage: `linear-gradient(rgba(37, 99, 235, 0.9), rgba(30, 64, 175, 0.9)), url(${images.gallery.gallery1})`
+        }}
+      >
         <div className="container">
+          <div className="stats-header">
+            <h2>Our Success in Numbers</h2>
+            <p>Proven track record of excellence in MEPF engineering</p>
+          </div>
           <div className="stats-grid">
             {stats.map((stat, index) => (
               <div key={index} className="stat-card">
@@ -289,10 +374,23 @@ const Home: React.FC = () => {
                 </div>
                 <div className="project-content">
                   <h3>{project.title}</h3>
-                  <p>{project.description}</p>
+                  <p className="project-description">{project.description}</p>
+                  <div className="project-details">
+                    <p>{project.details}</p>
+                  </div>
+                  <Link to="/projects" className="btn btn-primary">
+                    View Details
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
                 </div>
               </div>
             ))}
+          </div>
+          <div className="projects-footer">
+            <Link to="/projects" className="btn btn-primary btn-large">
+              View All Projects
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
         </div>
       </section>
@@ -323,7 +421,12 @@ const Home: React.FC = () => {
       </section>
 
       {/* Contact Preview Section */}
-      <section className="section contact-preview-section">
+      <section 
+        className="section contact-preview-section"
+        style={{
+          backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url(${images.gallery.gallery2})`
+        }}
+      >
         <div className="container">
           <div className="contact-preview-content">
             <div className="contact-info">
@@ -331,21 +434,27 @@ const Home: React.FC = () => {
               <p>Contact us today for a free consultation and quote</p>
               <div className="contact-details">
                 <div className="contact-item">
-                  <Phone className="w-5 h-5" />
+                  <div className="contact-icon">
+                    <Phone className="w-5 h-5" />
+                  </div>
                   <div>
                     <h4>Phone</h4>
                     <p>+91 98765 43210</p>
                   </div>
                 </div>
                 <div className="contact-item">
-                  <Mail className="w-5 h-5" />
+                  <div className="contact-icon">
+                    <Mail className="w-5 h-5" />
+                  </div>
                   <div>
                     <h4>Email</h4>
                     <p>info@powercafe.com</p>
                   </div>
                 </div>
                 <div className="contact-item">
-                  <MapPin className="w-5 h-5" />
+                  <div className="contact-icon">
+                    <MapPin className="w-5 h-5" />
+                  </div>
                   <div>
                     <h4>Address</h4>
                     <p>123 Power Street, Mumbai, Maharashtra 400001</p>
@@ -353,11 +462,14 @@ const Home: React.FC = () => {
                 </div>
               </div>
             </div>
-            <div className="contact-cta">
-              <Link to="/contact" className="btn btn-primary btn-large">
-                Get Free Quote
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+            <div className="contact-form-preview">
+              <div className="form-card">
+                <h3>Get a Quick Quote</h3>
+                <Link to="/contact" className="btn btn-primary btn-large">
+                  Contact Us Now
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
             </div>
           </div>
         </div>
