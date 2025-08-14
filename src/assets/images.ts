@@ -1,4 +1,3 @@
-import type Images from '../types/images';
 
 // Define image URLs using specific Unsplash image IDs for consistent images
 const imageUrls = {

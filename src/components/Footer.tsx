@@ -80,7 +80,7 @@ const Footer: React.FC<FooterProps> = ({ onShowForm }) => {
             {/* Contact Info */}
             <div className="footer-section">
               <h3>Contact Info</h3>
-              <div className="footer-contact">
+              <div className="footer-contact" style={{color: 'gray'}}>
                 <div className="contact-item">
                   <Phone className="contact-icon" />
                   <div>
@@ -103,18 +103,6 @@ const Footer: React.FC<FooterProps> = ({ onShowForm }) => {
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
-
-          {/* CTA Section */}
-          <div className="footer-cta">
-            <div className="cta-content">
-              <h3>Ready to Start Your Project?</h3>
-              <p>Get in touch with us for a free consultation and quote</p>
-              <button onClick={onShowForm} className="cta-btn">
-                Get Free Quote
-                <ArrowRight />
-              </button>
             </div>
           </div>
         </div>

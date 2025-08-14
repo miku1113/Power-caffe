@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Wrench, Zap, Building, Flame, ArrowRight, CheckCircle } from 'lucide-react';
+import images from '../assets/images';
 
 const Services: React.FC = () => {
   const services = [
@@ -100,13 +101,18 @@ const Services: React.FC = () => {
                 transition={{ duration: 0.3 }}
               >
                 <img
-                  src={`/images/services/${service.title.toLowerCase().replace(' ', '-')}.jpg`}
+                  src={
+                    service.title.startsWith('Mechanical') ? images.services.mechanical :
+                    service.title.startsWith('Electrical') ? images.services.electrical :
+                    service.title.startsWith('Plumbing') ? images.services.plumbing :
+                    images.services.fire
+                  }
                   alt={service.title}
                   className="service-image"
                 />
               </motion.div>
               
-              <div className="service-content">
+              <div className="service-content" id={service.title.toLowerCase().split(' ')[0]}>
                 <div className="service-header">
                   <motion.div
                     initial={{ opacity: 0, x: -20 }}
